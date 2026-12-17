@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@arshad-shah/qpdf-wasm": "^0.1.0",
     "lucide-react": "^1.93.0",
     "next": "16.5.2",
     "pdf-lib": "^1.17.1",
