@@ -1,0 +1,192 @@
+
+import {
+  FileText,
+  Image,
+  Files,
+  Type,
+  Code2,
+  Calculator,
+  QrCode,
+  Palette,
+  AudioLines,
+  Video,
+  Folder,
+  CalendarDays,
+} from "lucide-react";
+
+import type { LucideIcon } from "lucide-react";
+
+export interface Category {
+  slug: string;
+  name: string;
+  description: string;
+  icon: LucideIcon;
+  tools: string[];
+}
+
+export const categories: Category[] = [
+  {
+    slug: "pdf",
+    name: "PDF Tools",
+    description: "Merge, split, compress, convert and manage PDF documents.",
+    icon: FileText,
+    tools: [
+      "Merge PDF",
+      "Split PDF",
+      "Compress PDF",
+      "PDF to Word",
+      "Word to PDF",
+      "PDF to JPG",
+      "Protect PDF",
+      "Rotate PDF",
+    ],
+  },
+  {
+    slug: "image",
+    name: "Image Tools",
+    description: "Resize, compress, crop and convert images.",
+    icon: Image,
+    tools: [
+      "Image Compressor",
+      "Image Resizer",
+      "Image Cropper",
+      "JPG to PNG",
+      "PNG to JPG",
+      "Image Rotator",
+    ],
+  },
+  {
+    slug: "office",
+    name: "Office Tools",
+    description: "Work with Word, Excel, PowerPoint and documents.",
+    icon: Files,
+    tools: [
+      "Word to PDF",
+      "Excel to PDF",
+      "PowerPoint to PDF",
+      "PDF to Word",
+      "CSV to Excel",
+    ],
+  },
+  {
+    slug: "text",
+    name: "Text Tools",
+    description: "Count, format, clean and transform text.",
+    icon: Type,
+    tools: [
+      "Word Counter",
+      "Character Counter",
+      "Case Converter",
+      "Remove Duplicate Lines",
+      "Text Diff",
+    ],
+  },
+  {
+    slug: "developer",
+    name: "Developer Tools",
+    description: "Useful utilities for developers and programmers.",
+    icon: Code2,
+    tools: [
+      "JSON Formatter",
+      "JSON Validator",
+      "Base64 Encoder / Decoder",
+      "URL Encoder / Decoder",
+      "UUID Generator",
+      "JWT Decoder",
+    ],
+  },
+  {
+    slug: "calculator",
+    name: "Calculators",
+    description: "Simple calculators for everyday calculations.",
+    icon: Calculator,
+    tools: [
+      "Age Calculator",
+      "Percentage Calculator",
+      "EMI Calculator",
+      "GST Calculator",
+      "BMI Calculator",
+      "Discount Calculator",
+    ],
+  },
+  {
+    slug: "qr-barcode",
+    name: "QR & Barcode Tools",
+    description: "Create QR codes and generate barcodes.",
+    icon: QrCode,
+    tools: [
+      "QR Code Generator",
+      "QR Code Scanner",
+      "Wi-Fi QR Generator",
+      "URL QR Generator",
+      "Barcode Generator",
+    ],
+  },
+  {
+    slug: "color-design",
+    name: "Color & Design Tools",
+    description: "Pick colors, create gradients and build palettes.",
+    icon: Palette,
+    tools: [
+      "Color Picker",
+      "HEX to RGB",
+      "RGB to HEX",
+      "Gradient Generator",
+      "Contrast Checker",
+      "Palette Generator",
+    ],
+  },
+  {
+    slug: "audio",
+    name: "Audio Tools",
+    description: "Convert, trim and optimize audio files.",
+    icon: AudioLines,
+    tools: [
+      "Audio Converter",
+      "Audio Trimmer",
+      "Audio Compressor",
+      "Audio Metadata Viewer",
+    ],
+  },
+  {
+    slug: "video",
+    name: "Video Tools",
+    description: "Convert, trim and optimize video files.",
+    icon: Video,
+    tools: [
+      "Video Converter",
+      "Video Compressor",
+      "Video Trimmer",
+      "Video to GIF",
+      "Video Metadata Viewer",
+    ],
+  },
+  {
+    slug: "file",
+    name: "File Tools",
+    description: "Manage, inspect and organize your files.",
+    icon: Folder,
+    tools: [
+      "ZIP Creator",
+      "ZIP Extractor",
+      "File Type Checker",
+      "File Size Converter",
+      "Hash Checker",
+    ],
+  },
+  {
+    slug: "everyday",
+    name: "Everyday Utilities",
+    description: "Helpful tools for daily tasks and calculations.",
+    icon: CalendarDays,
+    tools: [
+      "Unit Converter",
+      "Currency Converter",
+      "Time Zone Converter",
+      "Date Difference Calculator",
+      "Data Size Converter",
+      "Stopwatch",
+      "Timer",
+    ],
+  },
+];
