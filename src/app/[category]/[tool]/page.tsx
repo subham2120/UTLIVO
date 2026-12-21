@@ -28,6 +28,7 @@ import ImageCompressorWorkspace from "@/features/image/optimize/ImageCompressorW
 import ImageResizerWorkspace from "@/features/image/edit/ImageResizerWorkspace";
 import ImageConverterWorkspace from "@/features/image/convert/ImageConverterWorkspace";
 import ImageCropperWorkspace from "@/features/image/edit/ImageCropperWorkspace";
+import SVGToPDFWorkspace from "@/features/pdf/convert/SVGToPDFWorkspace";
 
 export const instant = false;
 
@@ -88,6 +89,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isImageResizer = categorySlug === "image" && toolSlug === "image-resizer";
   const isImageConverter = categorySlug === "image" && ["jpg-to-png", "png-to-jpg", "image-format-converter"].includes(toolSlug);
   const isImageCropper = categorySlug === "image" && toolSlug === "image-cropper";
+  const isSVGtoPDF = categorySlug === "pdf" && toolSlug === "svg-to-pdf";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -172,6 +174,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <ImageConverterWorkspace />
       ) : isImageCropper ? (
         <ImageCropperWorkspace />
+      ) : isSVGtoPDF ? (
+        <SVGToPDFWorkspace />
       ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">

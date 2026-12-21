@@ -151,6 +151,7 @@ const implementedToolPaths = new Set([
   "/pdf/pdf-to-txt",
   "/pdf/protect-pdf",
   "/pdf/rotate-pdf",
+  "/pdf/svg-to-pdf",
 
   "/image/image-compressor",
   "/image/image-resizer",
