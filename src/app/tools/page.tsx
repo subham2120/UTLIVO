@@ -186,6 +186,7 @@ const implementedToolPaths = new Set([
   "/calculator/discount-calculator",
 
   "/qr-barcode/qr-code-generator",
+  "/qr-barcode/qr-code-scanner",
 ]);
 
 function CategoriesGrid() {
