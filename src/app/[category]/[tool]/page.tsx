@@ -50,6 +50,7 @@ import QRCodeGeneratorWorkspace from "@/features/qr-barcode/QRCodeGeneratorWorks
 import QRCodeScannerWorkspace from "@/features/qr-barcode/QRCodeScannerWorkspace";
 import WiFiQRGeneratorWorkspace from "@/features/qr-barcode/WiFiQRGeneratorWorkspace";
 import URLQRGeneratorWorkspace from "@/features/qr-barcode/URLQRGeneratorWorkspace";
+import BarcodeGeneratorWorkspace from "@/features/qr-barcode/BarcodeGeneratorWorkspace";
 
 
 export const instant = false;
@@ -133,7 +134,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isQRCodeScanner = categorySlug === "qr-barcode" && toolSlug === "qr-code-scanner";
   const isWiFiQRGenerator = categorySlug === "qr-barcode" && toolSlug === "wi-fi-qr-generator";
   const isURLQRGenerator =
-  categorySlug === "qr-barcode" && toolSlug === "url-qr-generator";
+    categorySlug === "qr-barcode" && toolSlug === "url-qr-generator";
+  const isBarcodeGenerator =
+    categorySlug === "qr-barcode" && toolSlug === "barcode-generator";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -261,8 +264,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
       ) : isWiFiQRGenerator ? (
         <WiFiQRGeneratorWorkspace />
       ) : isURLQRGenerator ? (
-  <URLQRGeneratorWorkspace />
-) : (
+        <URLQRGeneratorWorkspace />
+      ) : isBarcodeGenerator ? (
+        <BarcodeGeneratorWorkspace />
+      ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">
             {toolName}
