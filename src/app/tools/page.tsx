@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   FileText,
   Image,
@@ -13,7 +15,9 @@ import {
   Folder,
   CalendarDays,
   ArrowRight,
+  Loader2,
 } from "lucide-react";
+import { categories as toolCatalog } from "@/data/categories";
 
 const categories = [
   {
@@ -114,53 +118,186 @@ const categories = [
   },
 ];
 
-export default function ToolsPage() {
+interface ToolsPageProps {
+  searchParams: Promise<{
+    search?: string | string[];
+  }>;
+}
+
+function createSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function CategoriesGrid() {
+  return (
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((category) => {
+        const Icon = category.icon;
+
+        return (
+          <Link
+            href={category.href}
+            key={category.name}
+            className={`group flex items-center gap-3.5 rounded-xl border p-3.5 transition-all hover:shadow-md hover:shadow-slate-200/70 ${category.cardBg}`}
+          >
+            <div
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm transition-colors group-hover:bg-slate-700 group-hover:text-white ${category.iconColor}`}
+            >
+              <Icon size={19} strokeWidth={1.8} />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="truncate text-sm font-bold text-slate-800">
+                {category.name}
+              </h2>
+              <p className="truncate text-xs text-slate-500">
+                {category.description}
+              </p>
+            </div>
+
+            <ArrowRight
+              size={15}
+              className="shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-slate-700"
+            />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function ToolsFallback() {
+  return (
+    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-2 text-sm text-slate-500">
+      <Loader2 size={22} className="animate-spin text-teal-600" />
+      <span>Opening tool...</span>
+    </div>
+  );
+}
+
+async function ToolsResults({ searchParams }: ToolsPageProps) {
+  const { search } = await searchParams;
+
+  const query = Array.isArray(search)
+    ? search[0]?.trim() ?? ""
+    : search?.trim() ?? "";
+
+  if (!query) {
+    return <CategoriesGrid />;
+  }
+
+  const normalizedQuery = query.toLowerCase();
+  const querySlug = createSlug(query);
+
+  const matchingTools = toolCatalog.flatMap((category) =>
+    category.tools
+      .filter((tool) =>
+        `${tool} ${category.name} ${category.description}`
+          .toLowerCase()
+          .includes(normalizedQuery)
+      )
+      .map((tool) => ({
+        name: tool,
+        slug: createSlug(tool),
+        category: category.name,
+        href: `/${category.slug}/${createSlug(tool)}`,
+      }))
+  );
+
+  // 1. Exact match (jaise "merge pdf" ya "image-compressor") → seedha upload page
+  const exactMatch = matchingTools.find(
+    (tool) =>
+      tool.name.toLowerCase() === normalizedQuery || tool.slug === querySlug
+  );
+
+  if (exactMatch) {
+    redirect(exactMatch.href);
+  }
+
+  // 2. Sirf 1 tool match ho to bhi seedha upload page par bhejo
+  if (matchingTools.length === 1) {
+    redirect(matchingTools[0].href);
+  }
+
+  // 3. Multiple matches (jaise "image" ya "pdf") ke liye results list dikhao
+  return (
+    <section>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-xl font-bold text-slate-800">Search Results</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Results for &quot;{query}&quot; · {matchingTools.length} tools found
+          </p>
+        </div>
+
+        <Link
+          href="/tools"
+          className="text-xs font-semibold text-teal-600 hover:text-teal-700 hover:underline"
+        >
+          Clear search
+        </Link>
+      </div>
+
+      {matchingTools.length > 0 ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {matchingTools.map((tool) => (
+            <Link
+              key={`${tool.category}-${tool.name}`}
+              href={tool.href}
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-md"
+            >
+              <div>
+                <h3 className="text-sm font-bold text-slate-800 group-hover:text-teal-700">
+                  {tool.name}
+                </h3>
+                <p className="mt-1 text-xs text-slate-500">{tool.category}</p>
+              </div>
+              <ArrowRight
+                size={17}
+                className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-teal-600"
+              />
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
+          <h3 className="font-semibold text-slate-800">No tools found</h3>
+          <p className="mt-2 text-sm text-slate-500">
+            Try another tool name or category.
+          </p>
+          <Link
+            href="/tools"
+            className="mt-4 inline-block font-semibold text-teal-600 hover:text-teal-700"
+          >
+            View all categories
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function ToolsPage({ searchParams }: ToolsPageProps) {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6">
           <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal-600">
-            UTLIVO TOOLs
+            UTLIVO TOOLS
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
             Explore All Tools
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-
-          {categories.map((category) => {
-            const Icon = category.icon;
-
-            return (
-              <Link
-                href={category.href}
-                key={category.name}
-                className={`group flex items-center gap-3.5 rounded-xl border p-3.5 transition-all hover:shadow-md hover:shadow-slate-200/70 ${category.cardBg}`}
-              >
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm transition-colors group-hover:bg-slate-700 group-hover:text-white ${category.iconColor}`}
-                >
-                  <Icon size={19} strokeWidth={1.8} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-sm font-bold text-slate-800">
-                    {category.name}
-                  </h2>
-                  <p className="truncate text-xs text-slate-500">
-                    {category.description}
-                  </p>
-                </div>
-
-                <ArrowRight
-                  size={15}
-                  className="shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-slate-700"
-                />
-              </Link>
-            );
-          })}
-        </div>
+        <Suspense fallback={<ToolsFallback />}>
+          <ToolsResults searchParams={searchParams} />
+        </Suspense>
       </div>
     </main>
   );

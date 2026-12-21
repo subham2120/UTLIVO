@@ -2,10 +2,32 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
+
 import { categories } from "@/data/categories";
 import MergePDFWorkspace from "@/features/pdf/merge/MergePDFWorkspace";
 import SplitPDFWorkspace from "@/features/pdf/split/SplitPDFWorkspace";
 import CompressPDFWorkspace from "@/features/pdf/compress/CompressPDFWorkspace";
+import PDFtoJPGWorkspace from "@/features/pdf/to-jpg/PDFtoJPGWorkspace";
+import JPGtoPDFWorkspace from "@/features/pdf/jpg-to-pdf/JPGtoPDFWorkspace";
+import RotatePDFWorkspace from "@/features/pdf/rotate/RotatePDFWorkspace";
+import ProtectPDFWorkspace from "@/features/pdf/protect/ProtectPDFWorkspace";
+import WordToPDFWorkspace from "@/features/office/word-to-pdf/WordToPDFWorkspace";
+import PDFToWordWorkspace from "@/features/office/pdf-to-word/PDFToWordWorkspace";
+import ExcelToPDFWorkspace from "@/features/office/excel/ExcelToPDFWorkspace";
+import PowerPointToPDFWorkspace from "@/features/office/powerpoint/PowerPointToPDFWorkspace";
+import CSVToPDFWorkspace from "@/features/pdf/convert/CSVToPDFWorkspace";
+import PDFToExcelWorkspace from "@/features/office/excel/PDFToExcelWorkspace";
+import CSVToExcelWorkspace from "@/features/office/excel/CSVToExcelWorkspace";
+import PDFToPowerPointWorkspace from "@/features/office/powerpoint/PDFToPowerPointWorkspace";
+import ExcelToCSVWorkspace from "@/features/office/excel/ExcelToCSVWorkspace";
+import PDFToCSVWorkspace from "@/features/office/excel/PDFToCSVWorkspace";
+import WordToTXTWorkspace from "@/features/office/word/WordToTXTWorkspace";
+import TXTToWordWorkspace from "@/features/office/word/TXTToWordWorkspace";
+import PDFToTXTWorkspace from "@/features/text/PDFToTXTWorkspace";
+import ImageCompressorWorkspace from "@/features/image/optimize/ImageCompressorWorkspace";
+import ImageResizerWorkspace from "@/features/image/edit/ImageResizerWorkspace";
+import ImageConverterWorkspace from "@/features/image/convert/ImageConverterWorkspace";
+import ImageCropperWorkspace from "@/features/image/edit/ImageCropperWorkspace";
 
 export const instant = false;
 
@@ -45,15 +67,36 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isMergePDF = categorySlug === "pdf" && toolSlug === "merge-pdf";
   const isSplitPDF = categorySlug === "pdf" && toolSlug === "split-pdf";
   const isCompressPDF = categorySlug === "pdf" && toolSlug === "compress-pdf";
+  const isPDFtoJPG = toolSlug === "pdf-to-jpg";
+  const isJPGtoPDF = categorySlug === "pdf" && toolSlug === "jpg-to-pdf";
+  const isRotatePDF = categorySlug === "pdf" && toolSlug === "rotate-pdf";
+  const isProtectPDF = categorySlug === "pdf" && toolSlug === "protect-pdf";
+  const isWordToPDF = toolSlug === "word-to-pdf";
+  const isPdfToWord = toolSlug === "pdf-to-word";
+  const isExcelToPDF = toolSlug === "excel-to-pdf";
+  const isPowerPointToPDF = toolSlug === "powerpoint-to-pdf";
+  const isCSVtoPDF = toolSlug === "csv-to-pdf";
+  const isPDFtoExcel = toolSlug === "pdf-to-excel";
+  const isCSVtoExcel = toolSlug === "csv-to-excel";
+  const isPdfToPowerPoint = toolSlug === "pdf-to-powerpoint";
+  const isExcelToCSV = toolSlug === "excel-to-csv";
+  const isPDFtoCSV = toolSlug === "pdf-to-csv";
+  const isWordToTXT = toolSlug === "word-to-txt";
+  const isTXTToWord = toolSlug === "txt-to-word";
+  const isPdfToTXT = toolSlug === "pdf-to-txt";
+  const isImageCompressor = categorySlug === "image" && toolSlug === "image-compressor";
+  const isImageResizer = categorySlug === "image" && toolSlug === "image-resizer";
+  const isImageConverter = categorySlug === "image" && ["jpg-to-png", "png-to-jpg", "image-format-converter"].includes(toolSlug);
+  const isImageCropper = categorySlug === "image" && toolSlug === "image-cropper";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
-      {/* Top Centered Tool Switcher Pills Bar */}
+      {/* Top Tool Switcher Pills Bar */}
       <div className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mx-auto flex max-w-7xl items-center justify-start gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             href={`/${category.slug}`}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-teal-300 hover:text-teal-600"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-teal-300 hover:text-teal-600"
           >
             <ArrowLeft size={14} />
             {category.name}
@@ -69,9 +112,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
               <Link
                 key={item}
                 href={`/${category.slug}/${itemSlug}`}
-                className={`inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${isActive
-                    ? "border-slate-700 bg-slate-700 text-white shadow-sm"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-700"
+                className={`inline-flex shrink-0 whitespace-nowrap items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${isActive
+                  ? "border-slate-700 bg-slate-700 text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-700"
                   }`}
               >
                 {item}
@@ -80,24 +123,65 @@ export default async function ToolPage({ params }: ToolPageProps) {
           })}
         </div>
       </div>
-
       {/* Workspace Area */}
-     {isMergePDF ? (
-  <MergePDFWorkspace />
-) : isSplitPDF ? (
-  <SplitPDFWorkspace />
-) : isCompressPDF ? (
-  <CompressPDFWorkspace />
-) : (
-  <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-    <h2 className="text-lg font-bold text-slate-800">
-      {toolName}
-    </h2>
-    <p className="mt-2 text-sm text-slate-500">
-      This tool workspace will be implemented next.
-    </p>
-  </section>
-)}
+      {isMergePDF ? (
+        <MergePDFWorkspace />
+      ) : isSplitPDF ? (
+        <SplitPDFWorkspace />
+      ) : isCompressPDF ? (
+        <CompressPDFWorkspace />
+      ) : isPDFtoJPG ? (
+        <PDFtoJPGWorkspace />
+      ) : isJPGtoPDF ? (
+        <JPGtoPDFWorkspace />
+      ) : isRotatePDF ? (
+        <RotatePDFWorkspace />
+      ) : isProtectPDF ? (
+        <ProtectPDFWorkspace />
+      ) : isWordToPDF ? (
+        <WordToPDFWorkspace />
+      ) : isPdfToWord ? (
+        <PDFToWordWorkspace />
+      ) : isExcelToPDF ? (
+        <ExcelToPDFWorkspace />
+      ) : isPowerPointToPDF ? (
+        <PowerPointToPDFWorkspace />
+      ) : isCSVtoPDF ? (
+        <CSVToPDFWorkspace />
+      ) : isPDFtoExcel ? (
+        <PDFToExcelWorkspace />
+      ) : isCSVtoExcel ? (
+        <CSVToExcelWorkspace />
+      ) : isPdfToPowerPoint ? (
+        <PDFToPowerPointWorkspace />
+      ) : isExcelToCSV ? (
+        <ExcelToCSVWorkspace />
+      ) : isPDFtoCSV ? (
+        <PDFToCSVWorkspace />
+      ) : isWordToTXT ? (
+        <WordToTXTWorkspace />
+      ) : isTXTToWord ? (
+        <TXTToWordWorkspace />
+      ) : isPdfToTXT ? (
+        <PDFToTXTWorkspace />
+      ) : isImageCompressor ? (
+        <ImageCompressorWorkspace />
+      ) : isImageResizer ? (
+        <ImageResizerWorkspace />
+      ) : isImageConverter ? (
+        <ImageConverterWorkspace />
+      ) : isImageCropper ? (
+        <ImageCropperWorkspace />
+      ) : (
+        <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+          <h2 className="text-lg font-bold text-slate-800">
+            {toolName}
+          </h2>
+          <p className="mt-2 text-sm text-slate-500">
+            This tool workspace will be implemented next.
+          </p>
+        </section>
+      )}
     </main>
   );
 }

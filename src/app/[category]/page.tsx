@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock3 } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { categories } from "@/data/categories";
 
 export const instant = false;
@@ -105,11 +105,6 @@ export default async function CategoryPage({
                       <h3 className="text-sm font-bold text-slate-800">
                         {tool}
                       </h3>
-
-                      <Clock3
-                        size={16}
-                        className={`shrink-0 ${theme.text}`}
-                      />
                     </div>
 
                     <p className="mt-2 text-xs text-slate-500">
