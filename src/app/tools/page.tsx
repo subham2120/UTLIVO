@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Loader2,
 } from "lucide-react";
+
 import { categories as toolCatalog } from "@/data/categories";
 
 const categories = [
@@ -133,6 +134,36 @@ function createSlug(value: string): string {
     .replace(/^-|-$/g, "");
 }
 
+const implementedToolPaths = new Set([
+  "/pdf/merge-pdf",
+  "/pdf/split-pdf",
+  "/pdf/compress-pdf",
+  "/pdf/word-to-pdf",
+  "/pdf/excel-to-pdf",
+  "/pdf/powerpoint-to-pdf",
+  "/pdf/pdf-to-word",
+  "/pdf/pdf-to-excel",
+  "/pdf/pdf-to-powerpoint",
+  "/pdf/pdf-to-jpg",
+  "/pdf/jpg-to-pdf",
+  "/pdf/csv-to-pdf",
+  "/pdf/pdf-to-csv",
+  "/pdf/pdf-to-txt",
+  "/pdf/protect-pdf",
+  "/pdf/rotate-pdf",
+
+  "/image/image-compressor",
+  "/image/image-resizer",
+  "/image/image-cropper",
+  "/image/jpg-to-png",
+  "/image/png-to-jpg",
+
+  "/office/word-to-txt",
+  "/office/txt-to-word",
+  "/office/csv-to-excel",
+  "/office/excel-to-csv",
+]);
+
 function CategoriesGrid() {
   return (
     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -201,26 +232,30 @@ async function ToolsResults({ searchParams }: ToolsPageProps) {
           .toLowerCase()
           .includes(normalizedQuery)
       )
-      .map((tool) => ({
-        name: tool,
-        slug: createSlug(tool),
-        category: category.name,
-        href: `/${category.slug}/${createSlug(tool)}`,
-      }))
+      .map((tool) => {
+        const href = `/${category.slug}/${createSlug(tool)}`;
+
+        return {
+          name: tool,
+          slug: createSlug(tool),
+          category: category.name,
+          href,
+          implemented: implementedToolPaths.has(href),
+        };
+      })
   );
 
-  // 1. Exact match (jaise "merge pdf" ya "image-compressor") → seedha upload page
   const exactMatch = matchingTools.find(
     (tool) =>
-      tool.name.toLowerCase() === normalizedQuery || tool.slug === querySlug
+      tool.name.toLowerCase() === normalizedQuery ||
+      tool.slug === querySlug
   );
 
-  if (exactMatch) {
+  if (exactMatch?.implemented) {
     redirect(exactMatch.href);
   }
 
-  // 2. Sirf 1 tool match ho to bhi seedha upload page par bhejo
-  if (matchingTools.length === 1) {
+  if (matchingTools.length === 1 && matchingTools[0].implemented) {
     redirect(matchingTools[0].href);
   }
 
