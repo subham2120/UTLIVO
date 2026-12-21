@@ -29,6 +29,10 @@ import ImageResizerWorkspace from "@/features/image/edit/ImageResizerWorkspace";
 import ImageConverterWorkspace from "@/features/image/convert/ImageConverterWorkspace";
 import ImageCropperWorkspace from "@/features/image/edit/ImageCropperWorkspace";
 import SVGToPDFWorkspace from "@/features/pdf/convert/SVGToPDFWorkspace";
+import WordCounterWorkspace from "@/features/text/WordCounterWorkspace";
+import CharacterCounterWorkspace from "@/features/text/CharacterCounterWorkspace";
+import CaseConverterWorkspace from "@/features/text/CaseConverterWorkspace";
+import RemoveDuplicateLinesWorkspace from "@/features/text/RemoveDuplicateLinesWorkspace";
 
 export const instant = false;
 
@@ -90,6 +94,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isImageConverter = categorySlug === "image" && ["jpg-to-png", "png-to-jpg", "image-format-converter"].includes(toolSlug);
   const isImageCropper = categorySlug === "image" && toolSlug === "image-cropper";
   const isSVGtoPDF = categorySlug === "pdf" && toolSlug === "svg-to-pdf";
+  const isWordCounter = categorySlug === "text" && toolSlug === "word-counter";
+  const isCharacterCounter = categorySlug === "text" && toolSlug === "character-counter";
+  const isCaseConverter = categorySlug === "text" && toolSlug === "case-converter";
+  const isRemoveDuplicateLines = categorySlug === "text" && toolSlug === "remove-duplicate-lines";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -176,6 +184,14 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <ImageCropperWorkspace />
       ) : isSVGtoPDF ? (
         <SVGToPDFWorkspace />
+      ) : isWordCounter ? (
+        <WordCounterWorkspace />
+      ) : isCharacterCounter ? (
+        <CharacterCounterWorkspace />
+      ) : isCaseConverter ? (
+        <CaseConverterWorkspace />
+      ) : isRemoveDuplicateLines ? (
+        <RemoveDuplicateLinesWorkspace />
       ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">

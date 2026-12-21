@@ -152,6 +152,7 @@ const implementedToolPaths = new Set([
   "/pdf/protect-pdf",
   "/pdf/rotate-pdf",
   "/pdf/svg-to-pdf",
+  
 
   "/image/image-compressor",
   "/image/image-resizer",
@@ -163,6 +164,11 @@ const implementedToolPaths = new Set([
   "/office/txt-to-word",
   "/office/csv-to-excel",
   "/office/excel-to-csv",
+
+  "/text/word-counter",
+  "/text/character-counter",
+  "/text/case-converter",
+  "/text/remove-duplicate-lines",
 ]);
 
 function CategoriesGrid() {
