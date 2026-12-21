@@ -25,10 +25,11 @@ export interface Category {
 }
 
 export const categories: Category[] = [
+  // PDF Tools
   {
     slug: "pdf",
     name: "PDF Tools",
-    description: "Merge, split, compress, convert and manage PDF documents.",
+    description: "Convert, organize, protect and manage PDF files.",
     icon: FileText,
     tools: [
       "Merge PDF",
@@ -37,19 +38,24 @@ export const categories: Category[] = [
       "Word to PDF",
       "Excel to PDF",
       "PowerPoint to PDF",
+      "PDF to Word",
+      "PDF to Excel",
+      "PDF to PowerPoint",
       "PDF to JPG",
       "JPG to PDF",
+      "CSV to PDF",
+      "PDF to CSV",
+      "PDF to TXT",
       "Protect PDF",
       "Rotate PDF",
-      "CSV to PDF",
-      "SVG to PDF",
-      "PDF to TXT",
     ],
   },
+
+  // Image Tools
   {
     slug: "image",
     name: "Image Tools",
-    description: "Resize, compress, crop and convert images.",
+    description: "Compress, resize, crop and convert images.",
     icon: Image,
     tools: [
       "Image Compressor",
@@ -57,28 +63,24 @@ export const categories: Category[] = [
       "Image Cropper",
       "JPG to PNG",
       "PNG to JPG",
-      "PDF to JPG",
     ],
   },
+
+  // Office Tools
   {
     slug: "office",
     name: "Office Tools",
-    description: "Work with Word, Excel, PowerPoint and documents.",
+    description: "Convert and manage Word, Excel, CSV and text files.",
     icon: Files,
     tools: [
-      "Word to PDF",
       "Word to TXT",
-      "Excel to PDF",
-      "PDF to Excel",
-      "PowerPoint to PDF",
-      "PDF to PowerPoint",
-      "PDF to Word",
+      "TXT to Word",
       "CSV to Excel",
       "Excel to CSV",
-      "PDF to CSV",
-      "TXT to Word",
     ],
   },
+
+  // Text Tools
   {
     slug: "text",
     name: "Text Tools",
@@ -92,6 +94,8 @@ export const categories: Category[] = [
       "Text Diff",
     ],
   },
+
+  // Developer Tools
   {
     slug: "developer",
     name: "Developer Tools",
@@ -106,6 +110,8 @@ export const categories: Category[] = [
       "JWT Decoder",
     ],
   },
+
+  // Calculators
   {
     slug: "calculator",
     name: "Calculators",
@@ -120,6 +126,8 @@ export const categories: Category[] = [
       "Discount Calculator",
     ],
   },
+
+  // QR & Barcode Tools
   {
     slug: "qr-barcode",
     name: "QR & Barcode Tools",
@@ -133,6 +141,8 @@ export const categories: Category[] = [
       "Barcode Generator",
     ],
   },
+
+  // Color & Design Tools
   {
     slug: "color-design",
     name: "Color & Design Tools",
@@ -147,6 +157,8 @@ export const categories: Category[] = [
       "Palette Generator",
     ],
   },
+
+  // Audio Tools
   {
     slug: "audio",
     name: "Audio Tools",
@@ -159,6 +171,8 @@ export const categories: Category[] = [
       "Audio Metadata Viewer",
     ],
   },
+
+  // Video Tools
   {
     slug: "video",
     name: "Video Tools",
@@ -172,6 +186,8 @@ export const categories: Category[] = [
       "Video Metadata Viewer",
     ],
   },
+
+  // File Tools
   {
     slug: "file",
     name: "File Tools",
@@ -185,6 +201,8 @@ export const categories: Category[] = [
       "Hash Checker",
     ],
   },
+
+  // Everyday Utilities
   {
     slug: "everyday",
     name: "Everyday Utilities",
