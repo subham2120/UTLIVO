@@ -48,6 +48,8 @@ import BMICalculatorWorkspace from "@/features/calculator/BMICalculatorWorkspace
 import DiscountCalculatorWorkspace from "@/features/calculator/DiscountCalculatorWorkspace";
 import QRCodeGeneratorWorkspace from "@/features/qr-barcode/QRCodeGeneratorWorkspace";
 import QRCodeScannerWorkspace from "@/features/qr-barcode/QRCodeScannerWorkspace";
+import WiFiQRGeneratorWorkspace from "@/features/qr-barcode/WiFiQRGeneratorWorkspace";
+import URLQRGeneratorWorkspace from "@/features/qr-barcode/URLQRGeneratorWorkspace";
 
 
 export const instant = false;
@@ -128,8 +130,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isBMICalculator = categorySlug === "calculator" && toolSlug === "bmi-calculator";
   const isDiscountCalculator = categorySlug === "calculator" && toolSlug === "discount-calculator";
   const isQRCodeGenerator = categorySlug === "qr-barcode" && toolSlug === "qr-code-generator";
-  const isQRCodeScanner =
-    categorySlug === "qr-barcode" && toolSlug === "qr-code-scanner";
+  const isQRCodeScanner = categorySlug === "qr-barcode" && toolSlug === "qr-code-scanner";
+  const isWiFiQRGenerator = categorySlug === "qr-barcode" && toolSlug === "wi-fi-qr-generator";
+  const isURLQRGenerator =
+  categorySlug === "qr-barcode" && toolSlug === "url-qr-generator";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -254,7 +258,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <QRCodeGeneratorWorkspace />
       ) : isQRCodeScanner ? (
         <QRCodeScannerWorkspace />
-      ) : (
+      ) : isWiFiQRGenerator ? (
+        <WiFiQRGeneratorWorkspace />
+      ) : isURLQRGenerator ? (
+  <URLQRGeneratorWorkspace />
+) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">
             {toolName}

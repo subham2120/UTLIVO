@@ -187,6 +187,8 @@ const implementedToolPaths = new Set([
 
   "/qr-barcode/qr-code-generator",
   "/qr-barcode/qr-code-scanner",
+  "/qr-barcode/wi-fi-qr-generator",
+  "/qr-barcode/url-qr-generator",
 ]);
 
 function CategoriesGrid() {
