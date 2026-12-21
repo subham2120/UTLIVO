@@ -169,6 +169,23 @@ const implementedToolPaths = new Set([
   "/text/character-counter",
   "/text/case-converter",
   "/text/remove-duplicate-lines",
+  "/text/text-diff",
+
+  "/developer/json-formatter",
+  "/developer/json-validator",
+  "/developer/base64-encoder-decoder",
+  "/developer/url-encoder-decoder",
+  "/developer/uuid-generator",
+  "/developer/jwt-decoder",
+
+  "/calculator/age-calculator",
+  "/calculator/percentage-calculator",
+  "/calculator/emi-calculator",
+  "/calculator/gst-calculator",
+  "/calculator/bmi-calculator",
+  "/calculator/discount-calculator",
+
+  "/qr-barcode/qr-code-generator",
 ]);
 
 function CategoriesGrid() {

@@ -33,6 +33,20 @@ import WordCounterWorkspace from "@/features/text/WordCounterWorkspace";
 import CharacterCounterWorkspace from "@/features/text/CharacterCounterWorkspace";
 import CaseConverterWorkspace from "@/features/text/CaseConverterWorkspace";
 import RemoveDuplicateLinesWorkspace from "@/features/text/RemoveDuplicateLinesWorkspace";
+import TextDiffWorkspace from "@/features/text/TextDiffWorkspace";
+import JSONFormatterWorkspace from "@/features/developer/JSONFormatterWorkspace";
+import JSONValidatorWorkspace from "@/features/developer/JSONValidatorWorkspace";
+import Base64Workspace from "@/features/developer/Base64Workspace";
+import URLEncoderDecoderWorkspace from "@/features/developer/URLEncoderDecoderWorkspace";
+import UUIDGeneratorWorkspace from "@/features/developer/UUIDGeneratorWorkspace";
+import JWTDecoderWorkspace from "@/features/developer/JWTDecoderWorkspace";
+import AgeCalculatorWorkspace from "@/features/calculator/AgeCalculatorWorkspace";
+import PercentageCalculatorWorkspace from "@/features/calculator/PercentageCalculatorWorkspace";
+import EMICalculatorWorkspace from "@/features/calculator/EMICalculatorWorkspace";
+import GSTCalculatorWorkspace from "@/features/calculator/GSTCalculatorWorkspace";
+import BMICalculatorWorkspace from "@/features/calculator/BMICalculatorWorkspace";
+import DiscountCalculatorWorkspace from "@/features/calculator/DiscountCalculatorWorkspace";
+import QRCodeGeneratorWorkspace from "@/features/qr-barcode/QRCodeGeneratorWorkspace";
 
 export const instant = false;
 
@@ -98,6 +112,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isCharacterCounter = categorySlug === "text" && toolSlug === "character-counter";
   const isCaseConverter = categorySlug === "text" && toolSlug === "case-converter";
   const isRemoveDuplicateLines = categorySlug === "text" && toolSlug === "remove-duplicate-lines";
+  const isTextDiff = categorySlug === "text" && toolSlug === "text-diff";
+  const isJSONFormatter = categorySlug === "developer" && toolSlug === "json-formatter";
+  const isJSONValidator = categorySlug === "developer" && toolSlug === "json-validator";
+  const isBase64 = categorySlug === "developer" && toolSlug === "base64-encoder-decoder";
+  const isURLEncoderDecoder = categorySlug === "developer" && toolSlug === "url-encoder-decoder";
+  const isUUIDGenerator = categorySlug === "developer" && toolSlug === "uuid-generator";
+  const isJWTDecoder = categorySlug === "developer" && toolSlug === "jwt-decoder";
+  const isAgeCalculator = categorySlug === "calculator" && toolSlug === "age-calculator";
+  const isPercentageCalculator = categorySlug === "calculator" && toolSlug === "percentage-calculator";
+  const isEMICalculator = categorySlug === "calculator" && toolSlug === "emi-calculator";
+  const isGSTCalculator = categorySlug === "calculator" && toolSlug === "gst-calculator";
+  const isBMICalculator = categorySlug === "calculator" && toolSlug === "bmi-calculator";
+  const isDiscountCalculator = categorySlug === "calculator" && toolSlug === "discount-calculator";
+  const isQRCodeGenerator = categorySlug === "qr-barcode" && toolSlug === "qr-code-generator";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -192,6 +220,34 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <CaseConverterWorkspace />
       ) : isRemoveDuplicateLines ? (
         <RemoveDuplicateLinesWorkspace />
+      ) : isTextDiff ? (
+        <TextDiffWorkspace />
+      ) : isJSONFormatter ? (
+        <JSONFormatterWorkspace />
+      ) : isJSONValidator ? (
+        <JSONValidatorWorkspace />
+      ) : isBase64 ? (
+        <Base64Workspace />
+      ) : isURLEncoderDecoder ? (
+        <URLEncoderDecoderWorkspace />
+      ) : isUUIDGenerator ? (
+        <UUIDGeneratorWorkspace />
+      ) : isJWTDecoder ? (
+        <JWTDecoderWorkspace />
+      ) : isAgeCalculator ? (
+        <AgeCalculatorWorkspace />
+      ) : isPercentageCalculator ? (
+        <PercentageCalculatorWorkspace />
+      ) : isEMICalculator ? (
+        <EMICalculatorWorkspace />
+      ) : isGSTCalculator ? (
+        <GSTCalculatorWorkspace />
+      ) : isBMICalculator ? (
+        <BMICalculatorWorkspace />
+      ) : isDiscountCalculator ? (
+        <DiscountCalculatorWorkspace />
+      ) : isQRCodeGenerator ? (
+        <QRCodeGeneratorWorkspace />
       ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">

@@ -88,7 +88,7 @@ export default async function CategoryPage({
           })}
         </div>
 
-        {/* Tools Grid (Same Original Size & Layout, With Pastel Colors) */}
+        {/* Tools Grid (Clean Cards Without "Open Tool") */}
         <section>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {category.tools.map((tool, index) => {
@@ -100,25 +100,19 @@ export default async function CategoryPage({
                   href={`/${slug}/${createSlug(tool)}`}
                   className={`group flex flex-col justify-between rounded-xl border p-4 transition-all hover:shadow-md hover:shadow-slate-200/60 ${theme.card}`}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm font-bold text-slate-800">
-                        {tool}
-                      </h3>
-                    </div>
-
-                    <p className="mt-2 text-xs text-slate-500">
-                      Open this tool to get started.
-                    </p>
-                  </div>
-
-                  <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold ${theme.text}`}>
-                    Open Tool
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-sm font-bold text-slate-800">
+                      {tool}
+                    </h3>
                     <ArrowRight
-                      size={14}
-                      className="transition-transform group-hover:translate-x-0.5"
+                      size={15}
+                      className={`mt-0.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 ${theme.text}`}
                     />
                   </div>
+
+                  <p className="mt-2 text-xs text-slate-500">
+                    Open this tool to get started.
+                  </p>
                 </Link>
               );
             })}
