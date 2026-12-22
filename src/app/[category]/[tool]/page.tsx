@@ -71,6 +71,15 @@ import ZipExtractorWorkspace from "@/features/file/ZipExtractorWorkspace";
 import FileTypeCheckerWorkspace from "@/features/file/FileTypeCheckerWorkspace";
 import FileSizeConverterWorkspace from "@/features/file/FileSizeConverterWorkspace";
 import HashCheckerWorkspace from "@/features/file/HashCheckerWorkspace";
+import {
+  UnitConverterWorkspace,
+  CurrencyConverterWorkspace,
+  TimeZoneConverterWorkspace,
+  DateDifferenceCalculatorWorkspace,
+  DataSizeConverterWorkspace,
+  StopwatchWorkspace,
+  TimerWorkspace,
+} from "@/features/everyday/EverydayWorkspaces";
 
 export const instant = false;
 
@@ -174,6 +183,26 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isFileTypeChecker = categorySlug === "file" && toolSlug === "file-type-checker";
   const isFileSizeConverter = categorySlug === "file" && toolSlug === "file-size-converter";
   const isHashChecker = categorySlug === "file" && toolSlug === "hash-checker";
+  const isUnitConverter =
+    categorySlug === "everyday" && toolSlug === "unit-converter";
+
+  const isCurrencyConverter =
+    categorySlug === "everyday" && toolSlug === "currency-converter";
+
+  const isTimeZoneConverter =
+    categorySlug === "everyday" && toolSlug === "time-zone-converter";
+
+  const isDateDifferenceCalculator =
+    categorySlug === "everyday" && toolSlug === "date-difference-calculator";
+
+  const isDataSizeConverter =
+    categorySlug === "everyday" && toolSlug === "data-size-converter";
+
+  const isStopwatch =
+    categorySlug === "everyday" && toolSlug === "stopwatch";
+
+  const isTimer =
+    categorySlug === "everyday" && toolSlug === "timer";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -344,7 +373,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <FileSizeConverterWorkspace />
       ) : isHashChecker ? (
         <HashCheckerWorkspace />
-      ) : (
+      ) : isUnitConverter ? (
+        <UnitConverterWorkspace />
+      ) : isCurrencyConverter ? (
+        <CurrencyConverterWorkspace />
+      ) : isTimeZoneConverter ? (
+        <TimeZoneConverterWorkspace />
+      ) : isDateDifferenceCalculator ? (
+        <DateDifferenceCalculatorWorkspace />
+      ) : isDataSizeConverter ? (
+        <DataSizeConverterWorkspace />
+      ) : isStopwatch ? (
+        <StopwatchWorkspace />
+      ) : isTimer ? (
+        <TimerWorkspace />) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">
             {toolName}
