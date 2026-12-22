@@ -51,7 +51,13 @@ import QRCodeScannerWorkspace from "@/features/qr-barcode/QRCodeScannerWorkspace
 import WiFiQRGeneratorWorkspace from "@/features/qr-barcode/WiFiQRGeneratorWorkspace";
 import URLQRGeneratorWorkspace from "@/features/qr-barcode/URLQRGeneratorWorkspace";
 import BarcodeGeneratorWorkspace from "@/features/qr-barcode/BarcodeGeneratorWorkspace";
-
+import ColorPickerWorkspace from "@/features/color-design/ColorPickerWorkspace";
+import HEXToRGBWorkspace from "@/features/color-design/HEXToRGBWorkspace";
+import RGBToHEXWorkspace from "@/features/color-design/RGBToHEXWorkspace";
+import GradientGeneratorWorkspace from "@/features/color-design/GradientGeneratorWorkspace";
+import ContrastCheckerWorkspace from "@/features/color-design/ContrastCheckerWorkspace";
+import PaletteGeneratorWorkspace from "@/features/color-design/PaletteGeneratorWorkspace";
+import AudioConverterWorkspace from "@/features/audio/AudioConverterWorkspace";
 
 export const instant = false;
 
@@ -133,10 +139,15 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isQRCodeGenerator = categorySlug === "qr-barcode" && toolSlug === "qr-code-generator";
   const isQRCodeScanner = categorySlug === "qr-barcode" && toolSlug === "qr-code-scanner";
   const isWiFiQRGenerator = categorySlug === "qr-barcode" && toolSlug === "wi-fi-qr-generator";
-  const isURLQRGenerator =
-    categorySlug === "qr-barcode" && toolSlug === "url-qr-generator";
-  const isBarcodeGenerator =
-    categorySlug === "qr-barcode" && toolSlug === "barcode-generator";
+  const isURLQRGenerator = categorySlug === "qr-barcode" && toolSlug === "url-qr-generator";
+  const isBarcodeGenerator = categorySlug === "qr-barcode" && toolSlug === "barcode-generator";
+  const isColorPicker = categorySlug === "color-design" && toolSlug === "color-picker";
+  const isHEXToRGB = categorySlug === "color-design" && toolSlug === "hex-to-rgb";
+  const isRGBToHEX = categorySlug === "color-design" && toolSlug === "rgb-to-hex";
+  const isGradientGenerator = categorySlug === "color-design" && toolSlug === "gradient-generator";
+  const isContrastChecker = categorySlug === "color-design" && toolSlug === "contrast-checker";
+  const isPaletteGenerator = categorySlug === "color-design" && toolSlug === "palette-generator";
+  const isAudioConverter = categorySlug === "audio" && toolSlug === "audio-converter";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -267,6 +278,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <URLQRGeneratorWorkspace />
       ) : isBarcodeGenerator ? (
         <BarcodeGeneratorWorkspace />
+      ) : isColorPicker ? (
+        <ColorPickerWorkspace />
+      ) : isHEXToRGB ? (
+        <HEXToRGBWorkspace />
+      ) : isRGBToHEX ? (
+        <RGBToHEXWorkspace />
+      ) : isGradientGenerator ? (
+        <GradientGeneratorWorkspace />
+      ) : isContrastChecker ? (
+        <ContrastCheckerWorkspace />
+      ) : isPaletteGenerator ? (
+        <PaletteGeneratorWorkspace />
+      ) : isAudioConverter ? (
+        <AudioConverterWorkspace />
       ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">

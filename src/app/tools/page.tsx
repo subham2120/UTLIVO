@@ -189,6 +189,15 @@ const implementedToolPaths = new Set([
   "/qr-barcode/qr-code-scanner",
   "/qr-barcode/wi-fi-qr-generator",
   "/qr-barcode/url-qr-generator",
+
+  "/color-design/color-picker",
+  "/color-design/hex-to-rgb",
+  "/color-design/rgb-to-hex",
+  "/color-design/gradient-generator",
+  "/color-design/contrast-checker",
+  "/color-design/palette-generator",
+
+  "/audio/audio-converter",
 ]);
 
 function CategoriesGrid() {
