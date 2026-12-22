@@ -212,6 +212,16 @@ const implementedToolPaths = new Set([
   "/file/zip-extractor",
   "/file/file-type-checker",
   "/file/file-size-converter",
+  "/qr-barcode/barcode-generator",
+  "/file/hash-checker",
+
+  "/everyday/unit-converter",
+  "/everyday/currency-converter",
+  "/everyday/time-zone-converter",
+  "/everyday/date-difference-calculator",
+  "/everyday/data-size-converter",
+  "/everyday/stopwatch",
+  "/everyday/timer",
 ]);
 
 function CategoriesGrid() {
