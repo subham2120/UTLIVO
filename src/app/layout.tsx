@@ -14,32 +14,68 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://utlivo.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: {
-    default: "UTLIVO | All Your Tools. One Simple Place.",
+    default: "UTLIVO – Free Online Tools for PDF, Images, Files & More",
     template: "%s | UTLIVO",
   },
+
   description:
-    "UTLIVO brings PDF, image, office, developer and everyday utility tools together in one simple place. Fast, accessible and privacy-focused online tools.",
+    "Use free online tools from UTLIVO to merge and convert PDFs, edit images, process files, format text and calculate everyday values. Fast, simple and privacy-focused.",
+
   applicationName: "UTLIVO",
+
   keywords: [
+    "free online tools",
+    "PDF tools",
+    "PDF converter",
+    "image compressor",
+    "file converter",
+    "online utilities",
+    "unit converter",
+    "developer tools",
     "UTLIVO",
-    "Online Tools",
-    "PDF Tools",
-    "Image Tools",
-    "PDF Converter",
-    "Image Compressor",
-    "Office Tools",
-    "Developer Tools",
-    "Free Online Utilities",
   ],
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
   openGraph: {
-    title: "UTLIVO | All Your Tools. One Simple Place.",
+    title: "UTLIVO – All Your Tools. One Simple Place.",
     description:
-      "Discover useful online tools for documents, images, development and everyday tasks.",
+      "Discover free online tools for documents, images, files, developers and everyday tasks.",
+    url: "/",
     siteName: "UTLIVO",
+    locale: "en_US",
     type: "website",
   },
+
+  twitter: {
+    card: "summary",
+    title: "UTLIVO – All Your Tools. One Simple Place.",
+    description:
+      "Free online utilities for PDF, images, documents, files and everyday tasks.",
+  },
+
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -56,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <Navbar />
         </Suspense>
+
         <main className="flex-1">{children}</main>
       </body>
     </html>
