@@ -58,6 +58,19 @@ import GradientGeneratorWorkspace from "@/features/color-design/GradientGenerato
 import ContrastCheckerWorkspace from "@/features/color-design/ContrastCheckerWorkspace";
 import PaletteGeneratorWorkspace from "@/features/color-design/PaletteGeneratorWorkspace";
 import AudioConverterWorkspace from "@/features/audio/AudioConverterWorkspace";
+import AudioTrimmerWorkspace from "@/features/audio/AudioTrimmerWorkspace";
+import AudioCompressorWorkspace from "@/features/audio/AudioCompressorWorkspace";
+import AudioMetadataViewerWorkspace from "@/features/audio/AudioMetadataViewerWorkspace";
+import VideoConverterWorkspace from "@/features/video/VideoConverterWorkspace";
+import VideoCompressorWorkspace from "@/features/video/VideoCompressorWorkspace";
+import VideoTrimmerWorkspace from "@/features/video/VideoTrimmerWorkspace";
+import VideoToGifWorkspace from "@/features/video/VideoToGifWorkspace";
+import VideoMetadataViewerWorkspace from "@/features/video/VideoMetadataViewerWorkspace";
+import ZipCreatorWorkspace from "@/features/file/ZipCreatorWorkspace";
+import ZipExtractorWorkspace from "@/features/file/ZipExtractorWorkspace";
+import FileTypeCheckerWorkspace from "@/features/file/FileTypeCheckerWorkspace";
+import FileSizeConverterWorkspace from "@/features/file/FileSizeConverterWorkspace";
+import HashCheckerWorkspace from "@/features/file/HashCheckerWorkspace";
 
 export const instant = false;
 
@@ -148,6 +161,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const isContrastChecker = categorySlug === "color-design" && toolSlug === "contrast-checker";
   const isPaletteGenerator = categorySlug === "color-design" && toolSlug === "palette-generator";
   const isAudioConverter = categorySlug === "audio" && toolSlug === "audio-converter";
+  const isAudioTrimmer = categorySlug === "audio" && toolSlug === "audio-trimmer";
+  const isAudioCompressor = categorySlug === "audio" && toolSlug === "audio-compressor";
+  const isAudioMetadataViewer = categorySlug === "audio" && toolSlug === "audio-metadata-viewer";
+  const isVideoConverter = categorySlug === "video" && toolSlug === "video-converter";
+  const isVideoCompressor = categorySlug === "video" && toolSlug === "video-compressor";
+  const isVideoTrimmer = categorySlug === "video" && toolSlug === "video-trimmer";
+  const isVideoToGif = categorySlug === "video" && toolSlug === "video-to-gif";
+  const isVideoMetadataViewer = categorySlug === "video" && toolSlug === "video-metadata-viewer";
+  const isZipCreator = categorySlug === "file" && toolSlug === "zip-creator";
+  const isZipExtractor = categorySlug === "file" && toolSlug === "zip-extractor";
+  const isFileTypeChecker = categorySlug === "file" && toolSlug === "file-type-checker";
+  const isFileSizeConverter = categorySlug === "file" && toolSlug === "file-size-converter";
+  const isHashChecker = categorySlug === "file" && toolSlug === "hash-checker";
 
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-col bg-slate-50">
@@ -292,6 +318,32 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <PaletteGeneratorWorkspace />
       ) : isAudioConverter ? (
         <AudioConverterWorkspace />
+      ) : isAudioTrimmer ? (
+        <AudioTrimmerWorkspace />
+      ) : isAudioCompressor ? (
+        <AudioCompressorWorkspace />
+      ) : isAudioMetadataViewer ? (
+        <AudioMetadataViewerWorkspace />
+      ) : isVideoConverter ? (
+        <VideoConverterWorkspace />
+      ) : isVideoCompressor ? (
+        <VideoCompressorWorkspace />
+      ) : isVideoTrimmer ? (
+        <VideoTrimmerWorkspace />
+      ) : isVideoToGif ? (
+        <VideoToGifWorkspace />
+      ) : isVideoMetadataViewer ? (
+        <VideoMetadataViewerWorkspace />
+      ) : isZipCreator ? (
+        <ZipCreatorWorkspace />
+      ) : isZipExtractor ? (
+        <ZipExtractorWorkspace />
+      ) : isFileTypeChecker ? (
+        <FileTypeCheckerWorkspace />
+      ) : isFileSizeConverter ? (
+        <FileSizeConverterWorkspace />
+      ) : isHashChecker ? (
+        <HashCheckerWorkspace />
       ) : (
         <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <h2 className="text-lg font-bold text-slate-800">

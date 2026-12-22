@@ -25,6 +25,8 @@
     "jszip": "^3.10.2",
     "lucide-react": "^1.93.0",
     "mammoth": "^1.13.1",
+    "mediainfo.js": "^0.3.9",
+    "music-metadata": "^13.6.4",
     "next": "16.5.2",
     "papaparse": "^5.7.2",
     "pdf-lib": "^1.17.1",

@@ -1,0 +1,13 @@
+diff --git a/node_modules/mediainfo.js/dist/esm-bundle/index.js b/node_modules/mediainfo.js/dist/esm-bundle/index.js
+index 6053bb2..d7fe93b 100644
+--- a/node_modules/mediainfo.js/dist/esm-bundle/index.js
++++ b/node_modules/mediainfo.js/dist/esm-bundle/index.js
+@@ -418,7 +418,7 @@ async function Module(moduleArg = {}) {
+   var wasmBinaryFile;
+   function findWasmBinary() {
+     if (Module['locateFile']) return locateFile('MediaInfoModule.wasm')
+-    return new URL('MediaInfoModule.wasm', import.meta.url).href
++    return new URL(/* turbopackIgnore: true */ 'MediaInfoModule.wasm', import.meta.url).href
+   }
+   function getBinarySync(file) {
+     throw 'both async and sync fetching of the wasm failed'

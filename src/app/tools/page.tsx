@@ -198,6 +198,20 @@ const implementedToolPaths = new Set([
   "/color-design/palette-generator",
 
   "/audio/audio-converter",
+  "/audio/audio-trimmer",
+  "/audio/audio-compressor",
+  "/audio/audio-metadata-viewer",
+
+  "/video/video-converter",
+  "/video/video-compressor",
+  "/video/video-trimmer",
+  "/video/video-to-gif",
+  "/video/video-metadata-viewer",
+
+  "/file/zip-creator",
+  "/file/zip-extractor",
+  "/file/file-type-checker",
+  "/file/file-size-converter",
 ]);
 
 function CategoriesGrid() {
