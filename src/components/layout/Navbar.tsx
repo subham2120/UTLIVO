@@ -124,6 +124,7 @@ function getCategoryStyle(slug: string) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [previousPathname, setPreviousPathname] = useState(pathname);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [hoveredCatSlug, setHoveredCatSlug] = useState<string | null>(null);
 
@@ -131,11 +132,11 @@ export default function Navbar() {
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [mobileActiveCat, setMobileActiveCat] = useState<string | null>(null);
 
-  // Route change par drawer band kar do
-  useEffect(() => {
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
     setMobileSheetOpen(false);
     setCategoriesOpen(false);
-  }, [pathname]);
+  }
 
   // Body scroll lock jab mobile bottom sheet khula ho
   useEffect(() => {

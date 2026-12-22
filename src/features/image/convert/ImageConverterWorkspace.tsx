@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 import {
-  Image as ImageIcon,
   UploadCloud,
   Download,
   ShieldCheck,

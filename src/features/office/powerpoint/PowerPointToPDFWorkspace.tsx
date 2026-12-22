@@ -126,7 +126,7 @@ export default function PowerPointToPDFWorkspace() {
 
     try {
       // pptx-browser currently has no bundled TypeScript declarations.
-      // @ts-ignore
+      // @ts-expect-error pptx-browser does not provide TypeScript declarations.
       const pptxModule = await import("pptx-browser");
 
       const Renderer = (

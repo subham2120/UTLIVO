@@ -106,8 +106,8 @@ export default function WordToTXTWorkspace() {
       const arrayBuffer = await selectedFile.arrayBuffer();
       setProgressText("Extracting document text...");
 
-      // Fixed: Single-line import so @ts-ignore covers the module specifier.
-      // @ts-ignore - Browser subpath may not have separate declarations.
+      // Fixed: Single-line import so @ts-expect-error covers the module specifier.
+      // @ts-expect-error - Browser subpath may not have separate declarations.
       const mammothModule = await import("mammoth/mammoth.browser");
 
       const mammoth = (

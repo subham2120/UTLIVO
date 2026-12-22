@@ -306,7 +306,7 @@ export default function TermsPage() {
             <p className="flex items-start gap-2 px-1 text-xs leading-6 text-slate-400">
               <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
               These terms should be reviewed before public launch and
-              whenever the platform's features or legal requirements change.
+              whenever the platform&apos;s features or legal requirements change.
             </p>
           </div>
         </div>

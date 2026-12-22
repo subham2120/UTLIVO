@@ -7,7 +7,6 @@ import {
   UploadCloud,
   Download,
   ShieldCheck,
-  Info,
   Trash2,
   Loader2,
   CheckCircle2,

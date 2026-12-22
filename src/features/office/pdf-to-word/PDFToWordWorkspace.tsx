@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { PDFDocumentLoadingTask } from "pdfjs-dist";
 import type { ChangeEvent, DragEvent } from "react";
 import {
     UploadCloud,
@@ -163,12 +164,7 @@ export default function PDFToWordWorkspace() {
         setProgress(0);
         setIsConverting(true);
 
-        let loadingTask:
-            | {
-                promise: Promise<any>;
-                destroy: () => Promise<void>;
-            }
-            | null = null;
+        let loadingTask: PDFDocumentLoadingTask | null = null;
 
 
 

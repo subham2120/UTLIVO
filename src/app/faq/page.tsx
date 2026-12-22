@@ -6,7 +6,6 @@ import {
   FileText,
   ShieldCheck,
   Upload,
-  Download,
   Wrench,
   MessageCircle,
   ArrowRight,

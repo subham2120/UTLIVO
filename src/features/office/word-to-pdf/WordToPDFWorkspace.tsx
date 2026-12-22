@@ -130,7 +130,6 @@ export default function WordToPDFWorkspace() {
     setIsConverting(true);
 
     try {
-      // @ts-ignore - Some html2pdf.js versions do not include TypeScript declarations.
       const html2pdfModule = await import("html2pdf.js");
       const html2pdf = html2pdfModule.default ?? html2pdfModule;
 

@@ -135,19 +135,16 @@ export default function BarcodeGeneratorWorkspace() {
   const [margin, setMargin] = useState(12);
 
   const [error, setError] = useState("");
-  const [generated, setGenerated] = useState(false);
+  const validationMessage = validateBarcode(value, format);
+  const generated = !validationMessage;
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
 
-    const validationMessage = validateBarcode(value, format);
-
     if (validationMessage) {
       svg.innerHTML = "";
-      setError(validationMessage);
-      setGenerated(false);
       return;
     }
 
@@ -170,20 +167,13 @@ export default function BarcodeGeneratorWorkspace() {
         xmlDocument: document,
       });
 
-      setError("");
-      setGenerated(true);
-    } catch (err) {
+    } catch {
       svg.innerHTML = "";
-      setGenerated(false);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to generate this barcode. Check your input."
-      );
     }
   }, [
     value,
     format,
+    validationMessage,
     lineColor,
     backgroundColor,
     barWidth,
@@ -567,7 +557,7 @@ export default function BarcodeGeneratorWorkspace() {
                 className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700"
               >
                 <AlertCircle size={16} className="mt-0.5 shrink-0" />
-                <span>{error}</span>
+                <span>{validationMessage || error}</span>
               </div>
             )}
           </div>

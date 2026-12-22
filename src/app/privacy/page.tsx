@@ -252,7 +252,7 @@ export default function PrivacyPage() {
                     Before uploading a sensitive file
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-amber-900/80">
-                    Check the specific tool's privacy notice and
+                    Check the specific tool&apos;s privacy notice and
                     processing method. Avoid uploading confidential
                     documents when you are unsure how they are handled.
                   </p>

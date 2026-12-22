@@ -3,23 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
-  AlarmClock,
   ArrowLeftRight,
-  CalendarDays,
   Check,
   CheckCircle2,
   Clock3,
   Copy,
   Flag,
   Globe2,
-  HardDrive,
   Info,
   Loader2,
   Pause,
   Play,
   RotateCcw,
-  Ruler,
-  Timer,
 } from "lucide-react";
 
 function formatNumber(value: number, digits = 6) {
@@ -358,7 +353,6 @@ export function CurrencyConverterWorkspace() {
   const result = rate && Number.isFinite(number) ? number * rate.rate : NaN;
 
   const fromMeta = CURRENCIES.find(([code]) => code === from);
-  const toMeta = CURRENCIES.find(([code]) => code === to);
 
   const loadRate = async () => {
     if (!Number.isFinite(number) || number < 0) {
