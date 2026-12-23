@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import JSZip from "jszip";
+import type JSZipType from "jszip";
 import {
   AlertCircle,
   Archive,
@@ -28,7 +28,7 @@ type ArchiveFile = {
   name: string;
   safeName: string;
   size: number | null;
-  entry: JSZip.JSZipObject;
+  entry: JSZipType.JSZipObject;
 };
 
 function formatFileSize(bytes: number | null) {
@@ -90,8 +90,8 @@ function getFileIcon(fileName: string) {
   return File;
 }
 
-function getDeclaredSize(entry: JSZip.JSZipObject): number | null {
-  const internal = entry as JSZip.JSZipObject & {
+function getDeclaredSize(entry: JSZipType.JSZipObject): number | null {
+  const internal = entry as JSZipType.JSZipObject & {
     _data?: {
       uncompressedSize?: number;
     } | null;
@@ -178,6 +178,7 @@ export default function ZipExtractorWorkspace() {
     setProgress(0);
 
     try {
+      const JSZip = (await import("jszip")).default;
       const zip = await JSZip.loadAsync(file, {
         checkCRC32: false,
         createFolders: false,

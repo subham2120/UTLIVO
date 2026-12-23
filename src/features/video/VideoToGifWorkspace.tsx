@@ -14,8 +14,7 @@ import {
   Upload,
   Video,
 } from "lucide-react";
-import { FFmpeg } from "@ffmpeg/ffmpeg";
-import { toBlobURL } from "@ffmpeg/util";
+import type { FFmpeg } from "@ffmpeg/ffmpeg";
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
@@ -127,6 +126,11 @@ export default function VideoToGifWorkspace() {
   };
 
   const loadFFmpeg = async () => {
+    const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
+      import("@ffmpeg/ffmpeg"),
+      import("@ffmpeg/util"),
+    ]);
+
     let ffmpeg = ffmpegRef.current;
 
     if (!ffmpeg) {

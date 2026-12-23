@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import { PDFDocument } from "pdf-lib";
 import {
   UploadCloud,
   FileText,
@@ -91,6 +90,7 @@ export default function SplitPDFWorkspace() {
     }
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const pdf = await PDFDocument.load(await selectedFile.arrayBuffer());
       const count = pdf.getPageCount();
       const url = URL.createObjectURL(selectedFile);
@@ -207,6 +207,7 @@ export default function SplitPDFWorkspace() {
     const generatedUrls: string[] = [];
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const originalPDF = await PDFDocument.load(await file.arrayBuffer());
       const pageGroups = createPageGroups();
 

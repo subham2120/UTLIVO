@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import JSZip from "jszip";
 import {
   Archive,
   CheckCircle2,
@@ -214,6 +213,7 @@ export default function ZipCreatorWorkspace() {
     setIsCreating(true);
 
     try {
+      const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
       const usedPaths = new Set<string>();
 

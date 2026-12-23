@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { PDFDocument } from "pdf-lib";
 import {
     UploadCloud,
     FileText,
@@ -100,6 +99,7 @@ export default function MergePDFWorkspace() {
         setErrorMsg(null);
 
         try {
+          const { PDFDocument } = await import("pdf-lib");
             const mergedPdf = await PDFDocument.create();
 
             for (const item of items) {

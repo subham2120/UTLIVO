@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import { PDFDocument } from "pdf-lib";
 
 import {
   UploadCloud,
@@ -237,6 +236,7 @@ export default function JPGtoPDFWorkspace() {
     clearOutput();
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const pdf = await PDFDocument.create();
 
       for (let index = 0; index < images.length; index++) {

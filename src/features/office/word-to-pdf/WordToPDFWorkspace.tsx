@@ -11,7 +11,6 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
-import { renderAsync } from "docx-preview";
 
 type PageSize = "a4" | "letter";
 type Orientation = "portrait" | "landscape";
@@ -69,6 +68,7 @@ export default function WordToPDFWorkspace() {
     styleRef.current.innerHTML = "";
 
     try {
+      const { renderAsync } = await import("docx-preview");
       await renderAsync(selectedFile, bodyRef.current, styleRef.current, {
         className: "docx",
         inWrapper: false, // Extra gray wrapper & box-shadow hatane ke liye

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FFmpeg } from "@ffmpeg/ffmpeg";
-import { toBlobURL } from "@ffmpeg/util";
+import type { FFmpeg } from "@ffmpeg/ffmpeg";
 import {
   Upload,
   Download,
@@ -115,6 +114,11 @@ export default function AudioTrimmerWorkspace() {
   }, []);
 
   const getFFmpeg = async (): Promise<FFmpeg> => {
+    const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
+      import("@ffmpeg/ffmpeg"),
+      import("@ffmpeg/util"),
+    ]);
+
     if (!ffmpegRef.current) {
       const instance = new FFmpeg();
 

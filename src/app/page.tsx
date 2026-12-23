@@ -142,7 +142,7 @@ const popularTools = [
     category: "TEXT TOOL",
     href: "/text/word-counter",
     cardBg: "bg-amber-50/70 border-amber-100 hover:border-amber-300",
-    badge: "bg-white text-amber-600 ring-1 ring-amber-100",
+    badge: "bg-white text-[#ad4f00] ring-1 ring-amber-100",
     arrow: "group-hover:text-amber-600",
   },
   {
@@ -150,7 +150,7 @@ const popularTools = [
     category: "DEVELOPER TOOL",
     href: "/developer/json-formatter",
     cardBg: "bg-emerald-50/70 border-emerald-100 hover:border-emerald-300",
-    badge: "bg-white text-emerald-600 ring-1 ring-emerald-100",
+    badge: "bg-white text-[#007a52] ring-1 ring-emerald-100",
     arrow: "group-hover:text-emerald-600",
   },
 ];
@@ -254,7 +254,7 @@ export default function Home() {
         <section className="mx-auto max-w-7xl px-4 pb-10 pt-5 sm:px-6 sm:pt-6 lg:px-8">
           <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal-600">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#00796b]">
                 Explore Utlivo
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
@@ -264,7 +264,7 @@ export default function Home() {
 
             <Link
               href="/tools"
-              className="flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-colors hover:text-slate-800"
+              className="flex items-center gap-1.5 text-sm font-semibold text-[#00796b] transition-colors hover:text-slate-800"
             >
               View all tools <ArrowRight size={16} />
             </Link>
@@ -290,7 +290,7 @@ export default function Home() {
                     <h3 className="truncate text-sm font-bold text-slate-800">
                       {category.name}
                     </h3>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-xs text-[#52647a]">
                       {category.description}
                     </p>
                   </div>
@@ -309,7 +309,7 @@ export default function Home() {
         <section className="border-y border-slate-200 bg-white py-10 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-6">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal-600">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#00796b]">
                 Get started
               </p>
               <h2 className="text-2xl font-bold text-slate-800 sm:text-3xl">Popular tools</h2>
@@ -335,7 +335,7 @@ export default function Home() {
                     {tool.name}
                   </h3>
 
-                  <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500 transition-colors group-hover:text-slate-800">
+                  <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[#52647a] transition-colors group-hover:text-slate-800">
                     Open tool
                     <ArrowRight
                       size={16}
@@ -386,7 +386,7 @@ export default function Home() {
 
           <Link
             href="/tools"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-600"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#00796b]"
           >
             Explore all tools <ArrowRight size={17} />
           </Link>

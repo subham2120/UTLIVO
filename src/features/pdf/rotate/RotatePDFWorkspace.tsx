@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import { PDFDocument, degrees } from "pdf-lib";
 
 import {
   UploadCloud,
@@ -101,6 +100,7 @@ export default function RotatePDFWorkspace() {
     }
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const pdf = await PDFDocument.load(await selectedFile.arrayBuffer());
       const totalPages = pdf.getPageCount();
       const url = URL.createObjectURL(selectedFile);
@@ -173,6 +173,7 @@ export default function RotatePDFWorkspace() {
     clearOutput();
 
     try {
+      const { PDFDocument, degrees } = await import("pdf-lib");
       setProgress("Loading PDF...");
       const pdf = await PDFDocument.load(await file.arrayBuffer());
       const pages = pdf.getPages();

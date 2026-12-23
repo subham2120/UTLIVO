@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { parseBlob } from "music-metadata";
 import {
   AudioLines,
   Upload,
@@ -76,7 +75,7 @@ export default function AudioMetadataViewerWorkspace() {
   const [coverUrl, setCoverUrl] = useState("");
 
   const [metadata, setMetadata] = useState<
-    Awaited<ReturnType<typeof parseBlob>> | null
+    Awaited<ReturnType<typeof import("music-metadata").parseBlob>> | null
   >(null);
 
   const [browserDuration, setBrowserDuration] = useState<number | undefined>();
@@ -134,6 +133,7 @@ export default function AudioMetadataViewerWorkspace() {
     setLoading(true);
 
     try {
+      const { parseBlob } = await import("music-metadata");
       const result = await parseBlob(selectedFile, {
         duration: true,
       });

@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { Document, Packer, Paragraph, TextRun } from "docx";
+import type { Paragraph } from "docx";
 
 type PageSize = "a4" | "letter";
 type Orientation = "portrait" | "landscape";
@@ -138,7 +138,7 @@ export default function TXTToWordWorkspace() {
   };
 
   const convertToWord = async () => {
-    if (!file || !textContent.trim()) {
+        if (!file || !textContent.trim()) {
       setError("Please upload a TXT file first.");
       return;
     }
@@ -148,6 +148,7 @@ export default function TXTToWordWorkspace() {
     setIsConverting(true);
 
     try {
+        const { Document, Packer, Paragraph: ParagraphConstructor, TextRun } = await import("docx");
       const processedLines = preserveBlankLines
         ? textContent.split(/\r\n|\r|\n/)
         : textContent
@@ -159,7 +160,7 @@ export default function TXTToWordWorkspace() {
 
       if (includeTitle) {
         children.push(
-          new Paragraph({
+          new ParagraphConstructor({
             children: [
               new TextRun({
                 text: file.name.replace(/\.txt$/i, ""),
@@ -176,7 +177,7 @@ export default function TXTToWordWorkspace() {
 
       processedLines.forEach((line) => {
         children.push(
-          new Paragraph({
+          new ParagraphConstructor({
             children: [
               new TextRun({
                 text: line || " ",

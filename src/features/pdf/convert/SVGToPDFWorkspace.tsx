@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PDFDocument } from "pdf-lib";
 import {
   UploadCloud,
   FileText,
@@ -279,6 +278,7 @@ export default function SVGToPDFWorkspace() {
     clearOutput();
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const image = await loadSvgImage(sourceUrl);
 
       const maxPixels = 18000000;

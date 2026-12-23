@@ -12,7 +12,7 @@ import {
     Loader2,
     CheckCircle2,
 } from "lucide-react";
-import { Document, Packer, Paragraph, TextRun } from "docx";
+import type { Paragraph } from "docx";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
 const MAX_PAGES = 100;
@@ -154,7 +154,7 @@ export default function PDFToWordWorkspace() {
     };
 
     const convertToWord = async () => {
-        if (!file) {
+                if (!file) {
             setError("Please upload a PDF file first.");
             return;
         }
@@ -169,6 +169,7 @@ export default function PDFToWordWorkspace() {
 
 
         try {
+            const { Document, Packer, Paragraph: ParagraphConstructor, TextRun } = await import("docx");
             setProgressText("Loading PDF processing engine...");
             const pdfjs = await import("pdfjs-dist");
             pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
@@ -235,7 +236,7 @@ export default function PDFToWordWorkspace() {
             extractedPages.forEach((pageLines, pageIndex) => {
                 pageLines.forEach((line, lineIndex) => {
                     paragraphs.push(
-                        new Paragraph({
+                        new ParagraphConstructor({
                             children: [
                                 new TextRun({
                                     text: line,
@@ -304,7 +305,7 @@ export default function PDFToWordWorkspace() {
         } finally {
             if (loadingTask) {
                 try {
-                    await loadingTask.destroy();
+                                await loadingTask.destroy();
                 } catch (destroyError) {
                     console.warn("PDF processing cleanup warning:", destroyError);
                 }

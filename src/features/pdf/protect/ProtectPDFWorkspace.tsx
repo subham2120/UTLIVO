@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import { PDFDocument } from "pdf-lib";
 
 import {
   UploadCloud,
@@ -143,6 +142,7 @@ export default function ProtectPDFWorkspace() {
     }
 
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const pdf = await PDFDocument.load(await selectedFile.arrayBuffer());
 
       const url = URL.createObjectURL(selectedFile);

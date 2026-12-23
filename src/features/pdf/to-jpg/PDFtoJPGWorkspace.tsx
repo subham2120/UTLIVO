@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import * as pdfjsLib from "pdfjs-dist";
-import JSZip from "jszip";
+import type { PDFDocumentLoadingTask } from "pdfjs-dist";
 
 import {
   UploadCloud,
@@ -17,7 +16,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
 interface ConvertedPage {
   pageNumber: number;
@@ -122,9 +120,11 @@ export default function PDFtoJPGWorkspace() {
       return;
     }
 
-    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let loadingTask: PDFDocumentLoadingTask | null = null;
 
     try {
+      const pdfjsLib = await import("pdfjs-dist");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const buffer = await selectedFile.arrayBuffer();
 
       loadingTask = pdfjsLib.getDocument({
@@ -184,9 +184,11 @@ export default function PDFtoJPGWorkspace() {
     const generatedPages: ConvertedPage[] = [];
     const generatedUrls: string[] = [];
 
-    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let loadingTask: PDFDocumentLoadingTask | null = null;
 
     try {
+      const pdfjsLib = await import("pdfjs-dist");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const buffer = await file.arrayBuffer();
 
       loadingTask = pdfjsLib.getDocument({
@@ -284,6 +286,7 @@ export default function PDFtoJPGWorkspace() {
     setError("");
 
     try {
+      const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
 
       pages.forEach((page) => {

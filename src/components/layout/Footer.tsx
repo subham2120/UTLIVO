@@ -101,7 +101,7 @@ export default function Footer() {
 
             <Link
               href="/tools"
-              className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-500"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#00796b] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#00695c]"
             >
               Explore All Tools
               <ArrowUpRight size={15} />
@@ -167,11 +167,11 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 sm:flex-row">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#94a3b8]">
             © {currentYear} UTLIVO. All rights reserved.
           </p>
 
-          <p className="flex items-center gap-1.5 text-xs text-slate-500">
+          <p className="flex items-center gap-1.5 text-xs text-[#94a3b8]">
             Made with
             <Heart size={13} className="fill-teal-500 text-teal-500" />
             for everyone.
