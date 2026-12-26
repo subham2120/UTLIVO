@@ -287,7 +287,7 @@ export default function TextDiffWorkspace() {
 
     try {
       const report = [
-        "UTLIVO - TEXT DIFF REPORT",
+        "EZLIVO - TEXT DIFF REPORT",
         "=========================",
         "",
         `Added lines: ${stats?.added ?? 0}`,
@@ -306,7 +306,7 @@ export default function TextDiffWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "utlivo-text-diff-report.txt";
+      anchor.download = "ezlivo-text-diff-report.txt";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

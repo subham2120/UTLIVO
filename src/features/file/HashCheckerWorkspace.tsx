@@ -219,7 +219,7 @@ export default function HashCheckerWorkspace() {
     if (!file || !generatedHash) return;
 
     const report = [
-      "UTLIVO HASH CHECKER REPORT",
+      "EZLIVO HASH CHECKER REPORT",
       "==========================",
       "",
       `File name: ${file.name}`,

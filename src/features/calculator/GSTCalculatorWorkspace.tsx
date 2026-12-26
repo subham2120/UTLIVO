@@ -158,7 +158,7 @@ export default function GSTCalculatorWorkspace() {
     if (!result) return "";
 
     return [
-      "UTLIVO - GST CALCULATION REPORT",
+      "EZLIVO - GST CALCULATION REPORT",
       "================================",
       "",
       `Calculation Mode: ${mode === "exclusive" ? "GST Exclusive (GST added)" : "GST Inclusive (GST extracted)"}`,
@@ -206,7 +206,7 @@ export default function GSTCalculatorWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "utlivo-gst-report.txt";
+      anchor.download = "ezlivo-gst-report.txt";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

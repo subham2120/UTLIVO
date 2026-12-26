@@ -221,7 +221,7 @@ export default function CSVToExcelWorkspace() {
       const ExcelJS = await import("exceljs");
       const workbook = new ExcelJS.Workbook();
 
-      workbook.creator = "UTLIVO";
+      workbook.creator = "EZLIVO";
       workbook.subject = "CSV to Excel conversion";
       workbook.created = new Date();
 

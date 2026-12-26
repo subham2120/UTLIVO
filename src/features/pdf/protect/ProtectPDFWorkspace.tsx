@@ -298,7 +298,7 @@ export default function ProtectPDFWorkspace() {
     const link = document.createElement("a");
 
     link.href = outputUrl;
-    link.download = `utlivo-${file.name.replace(/\.pdf$/i, "")}-protected.pdf`;
+    link.download = `ezlivo-${file.name.replace(/\.pdf$/i, "")}-protected.pdf`;
 
     document.body.appendChild(link);
     link.click();

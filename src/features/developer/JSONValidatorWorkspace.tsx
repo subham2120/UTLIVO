@@ -304,7 +304,7 @@ export default function JSONValidatorWorkspace() {
                 value={inputJSON}
                 onChange={(event) => invalidateResult(event.target.value)}
                 placeholder={
-                  'Paste JSON data here...\n\n{\n  "name": "UTLIVO",\n  "active": true,\n  "tools": ["PDF", "Image", "Text"]\n}'
+                  'Paste JSON data here...\n\n{\n  "name": "EZLIVO",\n  "active": true,\n  "tools": ["PDF", "Image", "Text"]\n}'
                 }
                 spellCheck={false}
                 autoCapitalize="off"

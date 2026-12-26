@@ -12,9 +12,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | UTLIVO",
+  title: "Frequently Asked Questions | EZLIVO",
   description:
-    "Find answers about UTLIVO tools, file processing, privacy and downloads.",
+    "Find answers about EZLIVO tools, file processing, privacy and downloads.",
 };
 
 const faqGroups = [
@@ -23,9 +23,9 @@ const faqGroups = [
     icon: Wrench,
     questions: [
       {
-        question: "What is UTLIVO?",
+        question: "What is EZLIVO?",
         answer:
-          "UTLIVO is an online utility platform that brings document, image, developer and everyday tools together in one convenient place.",
+          "EZLIVO is an online utility platform that brings document, image, developer and everyday tools together in one convenient place.",
       },
       {
         question: "How do I use a tool?",
@@ -38,9 +38,9 @@ const faqGroups = [
           "No account is required for the current basic tools. You can open supported tools directly from your browser.",
       },
       {
-        question: "Can I use UTLIVO on my mobile phone?",
+        question: "Can I use EZLIVO on my mobile phone?",
         answer:
-          "Yes. UTLIVO is designed to work on desktop, tablet and mobile browsers. Some large-file operations may work better on a desktop.",
+          "Yes. EZLIVO is designed to work on desktop, tablet and mobile browsers. Some large-file operations may work better on a desktop.",
       },
     ],
   },
@@ -66,7 +66,7 @@ const faqGroups = [
       {
         question: "Why is a tool not available yet?",
         answer:
-          "UTLIVO is being developed in stages. Some tools may still be under development. We are adding and testing more workspaces over time.",
+          "EZLIVO is being developed in stages. Some tools may still be under development. We are adding and testing more workspaces over time.",
       },
       {
         question: "Will converted files look exactly like the original?",
@@ -80,14 +80,14 @@ const faqGroups = [
     icon: ShieldCheck,
     questions: [
       {
-        question: "Does UTLIVO upload my files?",
+        question: "Does EZLIVO upload my files?",
         answer:
           "Many tools are designed for browser-based processing, so files can be handled directly on your device. Check the privacy note inside each tool because processing methods can differ.",
       },
       {
-        question: "Does UTLIVO permanently store my documents?",
+        question: "Does EZLIVO permanently store my documents?",
         answer:
-          "UTLIVO is designed to avoid permanent storage of user documents. Browser-based tools use temporary browser resources, which should be cleared when no longer needed.",
+          "EZLIVO is designed to avoid permanent storage of user documents. Browser-based tools use temporary browser resources, which should be cleared when no longer needed.",
       },
       {
         question: "Should I upload sensitive documents?",
@@ -143,7 +143,7 @@ export default function FAQPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
-            Find quick answers about UTLIVO, using online tools,
+            Find quick answers about EZLIVO, using online tools,
             file processing and privacy.
           </p>
         </div>

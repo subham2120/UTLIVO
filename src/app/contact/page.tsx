@@ -37,7 +37,7 @@ export default function ContactPage() {
     setCopied(false);
 
     const contactMessage = [
-      "UTLIVO Contact Message",
+      "EZLIVO Contact Message",
       "",
       `Name: ${name}`,
       `Email: ${email}`,
@@ -75,12 +75,12 @@ export default function ContactPage() {
           </p>
 
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-800 sm:text-5xl">
-            Contact UTLIVO
+            Contact EZLIVO
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
             Have feedback, found a problem or have an idea?
-            We would love to hear what you think about UTLIVO.
+            We would love to hear what you think about EZLIVO.
           </p>
         </div>
       </section>
@@ -277,7 +277,7 @@ export default function ContactPage() {
 
             <div className="flex items-start gap-2 text-xs leading-5 text-slate-400">
               <Info size={15} className="mt-0.5 shrink-0" />
-              This button copies your message. It does not send it to UTLIVO.
+              This button copies your message. It does not send it to EZLIVO.
               Your information is not saved by this form.
             </div>
           </form>
@@ -287,7 +287,7 @@ export default function ContactPage() {
       {/* Bottom CTA */}
       <section className="border-t border-slate-200 bg-white px-4 py-12 text-center">
         <h2 className="text-2xl font-bold text-slate-800">
-          Explore UTLIVO
+          Explore EZLIVO
         </h2>
         <p className="mt-2 text-sm text-slate-500">
           Discover useful tools for your everyday digital work.

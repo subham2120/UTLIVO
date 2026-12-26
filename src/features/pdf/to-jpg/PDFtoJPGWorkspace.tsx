@@ -266,7 +266,7 @@ export default function PDFtoJPGWorkspace() {
   function downloadImage(page: ConvertedPage) {
     const link = document.createElement("a");
     link.href = page.url;
-    link.download = `utlivo-page-${page.pageNumber}.jpg`;
+    link.download = `ezlivo-page-${page.pageNumber}.jpg`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -307,7 +307,7 @@ export default function PDFtoJPGWorkspace() {
       const link = document.createElement("a");
 
       link.href = zipUrl;
-      link.download = "utlivo-pdf-images.zip";
+      link.download = "ezlivo-pdf-images.zip";
 
       document.body.appendChild(link);
       link.click();

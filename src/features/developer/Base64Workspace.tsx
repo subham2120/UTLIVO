@@ -313,7 +313,7 @@ export default function Base64Workspace() {
                 onChange={(event) => handleInputChange(event.target.value)}
                 placeholder={
                   mode === "encode"
-                    ? "Type or paste your text here...\n\nHello UTLIVO! नमस्ते दुनिया"
+                    ? "Type or paste your text here...\n\nHello EZLIVO! नमस्ते दुनिया"
                     : "Paste your Base64 string here...\n\nSGVsbG8gVVRMSVZP"
                 }
                 spellCheck={false}

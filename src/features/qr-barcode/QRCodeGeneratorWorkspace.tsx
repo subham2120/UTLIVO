@@ -15,7 +15,7 @@ import {
 type ErrorCorrection = "L" | "M" | "Q" | "H";
 
 export default function QRCodeGeneratorWorkspace() {
-  const [text, setText] = useState("https://utlivo.com");
+  const [text, setText] = useState("https://example.com");
   const [foreground, setForeground] = useState("#1E293B");
   const [background, setBackground] = useState("#FFFFFF");
   const [errorCorrection, setErrorCorrection] =
@@ -81,7 +81,7 @@ export default function QRCodeGeneratorWorkspace() {
   }, [text, foreground, background, errorCorrection, size, margin]);
 
   const handleReset = () => {
-    setText("https://utlivo.com");
+    setText("https://example.com");
     setForeground("#1E293B");
     setBackground("#FFFFFF");
     setErrorCorrection("M");
@@ -109,7 +109,7 @@ export default function QRCodeGeneratorWorkspace() {
 
     const link = document.createElement("a");
     link.href = qrImage;
-    link.download = "utlivo-qr-code.png";
+    link.download = "ezlivo-qr-code.png";
     document.body.appendChild(link);
     link.click();
     link.remove();

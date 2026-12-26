@@ -228,7 +228,7 @@ export default function JWTDecoderWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "utlivo-jwt-decoded.json";
+      anchor.download = "ezlivo-jwt-decoded.json";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

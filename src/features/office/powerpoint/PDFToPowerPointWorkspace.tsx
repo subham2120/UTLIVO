@@ -310,7 +310,7 @@ export default function PDFToPowerPointWorkspace() {
       const slideWidth = slideFormat === "wide" ? 13.333 : 10;
       const slideHeight = 7.5;
       const customLayoutName =
-        slideFormat === "wide" ? "UTLIVO_PDF_WIDE" : "UTLIVO_PDF_STANDARD";
+        slideFormat === "wide" ? "EZLIVO_PDF_WIDE" : "EZLIVO_PDF_STANDARD";
 
       pptx.defineLayout({
         name: customLayoutName,
@@ -319,10 +319,10 @@ export default function PDFToPowerPointWorkspace() {
       });
 
       pptx.layout = customLayoutName;
-      pptx.author = "UTLIVO";
+      pptx.author = "EZLIVO";
       pptx.subject = "PDF to PowerPoint conversion";
       pptx.title = cleanFileName(file.name);
-      pptx.company = "UTLIVO";
+      pptx.company = "EZLIVO";
       // Removed pptx.lang = "en-US" (not in PptxGenJS TypeScript types)
 
       canvas = document.createElement("canvas");

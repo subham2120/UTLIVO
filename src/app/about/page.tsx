@@ -17,9 +17,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About UTLIVO | All Your Tools. One Simple Place.",
+  title: "About EZLIVO | All Your Tools. One Simple Place.",
   description:
-    "Discover UTLIVO — a fast, browser-first online utility platform built to simplify everyday PDF, image, office, and developer tasks.",
+    "Discover EZLIVO — a fast, browser-first online utility platform built to simplify everyday PDF, image, office, and developer tasks.",
 };
 
 const highlights = [
@@ -47,7 +47,7 @@ const features = [
     icon: Laptop,
     title: "Works Everywhere",
     description:
-      "Whether you are on a laptop, tablet, or phone, UTLIVO runs right in your browser with zero software installation.",
+      "Whether you are on a laptop, tablet, or phone, EZLIVO runs right in your browser with zero software installation.",
     iconBg: "bg-emerald-50 text-emerald-600 ring-emerald-200/70",
   },
 ];
@@ -91,7 +91,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-gradient-to-r from-teal-50 to-cyan-50 px-3.5 py-1 text-xs font-bold tracking-wider text-teal-700">
             <Sparkles size={13} />
-            ABOUT UTLIVO
+            ABOUT EZLIVO
           </div>
 
           <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
@@ -102,7 +102,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            <strong>All Your Tools. One Simple Place.</strong> UTLIVO brings
+            <strong>All Your Tools. One Simple Place.</strong> EZLIVO brings
             fast, reliable, and privacy-focused utilities together so you can
             get digital work done without jumping between ten different tabs.
           </p>
@@ -159,7 +159,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              That&apos;s why we started <strong>UTLIVO</strong> — a single,
+              That&apos;s why we started <strong>EZLIVO</strong> — a single,
               clean workspace where students, creators, developers, and everyday
               users can find dependable tools that just work, right inside the
               browser.
@@ -226,7 +226,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-600">
-              WHY UTLIVO
+              WHY EZLIVO
             </p>
             <h2 className="text-3xl font-bold text-slate-900">
               Designed around what actually matters.
@@ -338,7 +338,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
-                UTLIVO follows a browser-first architecture wherever possible.
+                EZLIVO follows a browser-first architecture wherever possible.
                 Your PDFs, images, and documents are processed right on your
                 device, helping keep your work private and secure.
               </p>
@@ -349,7 +349,7 @@ export default function AboutPage() {
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-teal-400"
             >
               <Globe size={16} />
-              Start Using UTLIVO
+              Start Using EZLIVO
             </Link>
           </div>
         </div>

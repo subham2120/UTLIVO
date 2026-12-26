@@ -383,7 +383,7 @@ export default function ToolsPage({ searchParams }: ToolsPageProps) {
       <div className="mx-auto max-w-7xl">
         <div className="mb-6">
           <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal-600">
-            UTLIVO TOOLS
+            EZLIVO TOOLS
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
             Explore All Tools

@@ -128,7 +128,7 @@ export default function UUIDGeneratorWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "utlivo-uuids.txt";
+      anchor.download = "ezlivo-uuids.txt";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

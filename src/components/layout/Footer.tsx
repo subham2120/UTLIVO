@@ -73,7 +73,7 @@ export default function Footer() {
               </span>
 
               <span className="text-2xl font-extrabold tracking-tight text-white">
-                UTLIVO<span className="text-teal-400">.</span>
+                EZLIVO<span className="text-teal-400">.</span>
               </span>
             </Link>
 
@@ -168,7 +168,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 sm:flex-row">
           <p className="text-xs text-[#94a3b8]">
-            © {currentYear} UTLIVO. All rights reserved.
+            © {currentYear} EZLIVO. All rights reserved.
           </p>
 
           <p className="flex items-center gap-1.5 text-xs text-[#94a3b8]">

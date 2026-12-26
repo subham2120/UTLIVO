@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "UTLIVO – Free Online Tools for PDF, Images, Files & More",
-    template: "%s | UTLIVO",
+    default: "EZLIVO – Free Online Tools for PDF, Images, Files & More",
+    template: "%s | EZLIVO",
   },
 
   description:
-    "Use free online tools from UTLIVO to merge and convert PDFs, edit images, process files, format text and calculate everyday values. Fast, simple and privacy-focused.",
+    "Use free online tools from EZLIVO to merge and convert PDFs, edit images, process files, format text and calculate everyday values. Fast, simple and privacy-focused.",
 
-  applicationName: "UTLIVO",
+  applicationName: "EZLIVO",
 
   keywords: [
     "free online tools",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "online utilities",
     "unit converter",
     "developer tools",
-    "UTLIVO",
+    "EZLIVO",
   ],
 
   alternates: {
@@ -59,18 +59,18 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "UTLIVO – All Your Tools. One Simple Place.",
+    title: "EZLIVO – All Your Tools. One Simple Place.",
     description:
       "Discover free online tools for documents, images, files, developers and everyday tasks.",
     url: "/",
-    siteName: "UTLIVO",
+    siteName: "EZLIVO",
     locale: "en_US",
     type: "website",
   },
 
   twitter: {
     card: "summary",
-    title: "UTLIVO – All Your Tools. One Simple Place.",
+    title: "EZLIVO – All Your Tools. One Simple Place.",
     description:
       "Free online utilities for PDF, images, documents, files and everyday tasks.",
   },

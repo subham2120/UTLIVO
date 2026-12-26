@@ -314,8 +314,8 @@ export default function SVGToPDFWorkspace() {
       const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
 
       const pdf = await PDFDocument.create();
-      pdf.setTitle(`${fileName || "SVG"} - UTLIVO`);
-      pdf.setCreator("UTLIVO SVG to PDF Converter");
+      pdf.setTitle(`${fileName || "SVG"} - EZLIVO`);
+      pdf.setCreator("EZLIVO SVG to PDF Converter");
 
       const embeddedImage = await pdf.embedPng(pngBytes);
       const aspectRatio = dimensions.width / dimensions.height;

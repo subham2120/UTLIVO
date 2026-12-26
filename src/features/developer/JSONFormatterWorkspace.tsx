@@ -398,7 +398,7 @@ export default function JSONFormatterWorkspace() {
             <textarea
               value={inputJSON}
               onChange={(event) => handleInputChange(event.target.value)}
-              placeholder={'Paste your JSON here...\n\n{\n  "name": "UTLIVO",\n  "active": true,\n  "tools": ["PDF", "Image", "Text"]\n}'}
+              placeholder={'Paste your JSON here...\n\n{\n  "name": "EZLIVO",\n  "active": true,\n  "tools": ["PDF", "Image", "Text"]\n}'}
               spellCheck={false}
               autoCapitalize="off"
               autoComplete="off"

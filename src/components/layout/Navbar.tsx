@@ -102,7 +102,7 @@ export default function Navbar() {
             </span>
 
             <span className="text-xl font-extrabold tracking-tight text-slate-800 sm:text-2xl">
-              UTLIVO<span className="text-teal-600">.</span>
+              EZLIVO<span className="text-teal-600">.</span>
             </span>
           </Link>
 

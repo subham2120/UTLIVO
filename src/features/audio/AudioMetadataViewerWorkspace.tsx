@@ -328,7 +328,7 @@ export default function AudioMetadataViewerWorkspace() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "utlivo-audio-metadata.json";
+    link.download = "ezlivo-audio-metadata.json";
     document.body.appendChild(link);
     link.click();
     link.remove();

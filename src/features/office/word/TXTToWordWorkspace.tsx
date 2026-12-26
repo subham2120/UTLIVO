@@ -206,7 +206,7 @@ export default function TXTToWordWorkspace() {
         orientation === "landscape" ? dimensions.width : dimensions.height;
 
       const doc = new Document({
-        creator: "UTLIVO",
+        creator: "EZLIVO",
         title: cleanFileName(file.name),
         description: "TXT to Word conversion",
         sections: [

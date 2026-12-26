@@ -132,7 +132,7 @@ export default function GradientGeneratorWorkspace() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "utlivo-gradient.css";
+    link.download = "ezlivo-gradient.css";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -386,7 +386,7 @@ export default function GradientGeneratorWorkspace() {
                     : "Radial · Circle"}
                 </p>
                 <p className="mt-0.5 text-xs font-extrabold text-slate-800">
-                  UTLIVO
+                  EZLIVO
                 </p>
               </div>
             </div>

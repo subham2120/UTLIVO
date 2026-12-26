@@ -313,7 +313,7 @@ export default function JPGtoPDFWorkspace() {
     if (!outputUrl) return;
     const link = document.createElement("a");
     link.href = outputUrl;
-    link.download = "utlivo-images-to-pdf.pdf";
+    link.download = "ezlivo-images-to-pdf.pdf";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -452,7 +452,7 @@ export default function JPGtoPDFWorkspace() {
 
                   <div className="mt-2 text-center">
                     <p className="truncate text-[11px] font-semibold text-slate-700 group-hover:text-teal-700">
-                      utlivo-images-to-pdf.pdf
+                      ezlivo-images-to-pdf.pdf
                     </p>
                     <p className="text-[10px] text-slate-400">
                       {formatSize(outputSize)}

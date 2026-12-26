@@ -449,7 +449,7 @@ export default function CompressPDFWorkspace() {
                 <>
                   <a
                     href={outputUrl}
-                    download={`utlivo-${file.name.replace(/\.pdf$/i, "")}-optimized.pdf`}
+                    download={`ezlivo-${file.name.replace(/\.pdf$/i, "")}-optimized.pdf`}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-slate-700"
                   >
                     <Download size={16} />

@@ -217,7 +217,7 @@ export default function RotatePDFWorkspace() {
     if (!outputUrl || !file) return;
     const link = document.createElement("a");
     link.href = outputUrl;
-    link.download = `utlivo-${file.name.replace(/\.pdf$/i, "")}-rotated.pdf`;
+    link.download = `ezlivo-${file.name.replace(/\.pdf$/i, "")}-rotated.pdf`;
     document.body.appendChild(link);
     link.click();
     link.remove();

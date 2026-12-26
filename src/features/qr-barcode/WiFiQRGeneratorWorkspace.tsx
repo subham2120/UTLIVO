@@ -127,7 +127,7 @@ export default function WiFiQRGeneratorWorkspace() {
 
     const link = document.createElement("a");
     link.href = qrImage;
-    link.download = "utlivo-wifi-qr.png";
+    link.download = "ezlivo-wifi-qr.png";
     document.body.appendChild(link);
     link.click();
     link.remove();

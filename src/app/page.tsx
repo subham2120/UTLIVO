@@ -255,7 +255,7 @@ export default function Home() {
           <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#00796b]">
-                Explore Utlivo
+                Explore Ezlivo
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
                 Everything you need, organized.
@@ -362,7 +362,7 @@ export default function Home() {
               </h2>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-                Utlivo is designed around browser-first file processing.
+                Ezlivo is designed around browser-first file processing.
                 Wherever technically possible, your files are processed directly
                 on your device instead of being uploaded to a server.
               </p>

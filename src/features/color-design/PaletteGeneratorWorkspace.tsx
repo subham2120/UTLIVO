@@ -287,7 +287,7 @@ export default function PaletteGeneratorWorkspace() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "utlivo-color-palette.css";
+    link.download = "ezlivo-color-palette.css";
     document.body.appendChild(link);
     link.click();
     link.remove();

@@ -40,7 +40,7 @@ function normalizeUrl(value: string): string {
 }
 
 export default function URLQRGeneratorWorkspace() {
-  const [url, setUrl] = useState("https://utlivo.com");
+  const [url, setUrl] = useState("https://example.com");
   const [foreground, setForeground] = useState("#1E293B");
   const [background, setBackground] = useState("#FFFFFF");
   const [size, setSize] = useState(400);
@@ -112,7 +112,7 @@ export default function URLQRGeneratorWorkspace() {
   const isValid = Boolean(qrImage && normalizedUrl && !loading);
 
   const handleReset = () => {
-    setUrl("https://utlivo.com");
+    setUrl("https://example.com");
     setForeground("#1E293B");
     setBackground("#FFFFFF");
     setSize(400);
@@ -126,7 +126,7 @@ export default function URLQRGeneratorWorkspace() {
 
     const link = document.createElement("a");
     link.href = qrImage;
-    link.download = "utlivo-url-qr-code.png";
+    link.download = "ezlivo-url-qr-code.png";
     document.body.appendChild(link);
     link.click();
     link.remove();

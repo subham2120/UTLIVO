@@ -142,7 +142,7 @@ export default function PercentageCalculatorWorkspace() {
     }
 
     const report = [
-      "UTLIVO - PERCENTAGE CALCULATION",
+      "EZLIVO - PERCENTAGE CALCULATION",
       "--------------------------------",
       `Calculation: ${result.data.title}`,
       `Result: ${formatNumber(result.data.value)}${mode === "what-percent" || mode === "change" ? "%" : ""}`,
@@ -167,7 +167,7 @@ export default function PercentageCalculatorWorkspace() {
 
     try {
       const report = [
-        "UTLIVO - PERCENTAGE CALCULATION",
+        "EZLIVO - PERCENTAGE CALCULATION",
         "--------------------------------",
         `Calculation: ${result.data.title}`,
         `First Value: ${firstValue}`,
@@ -185,7 +185,7 @@ export default function PercentageCalculatorWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "utlivo-percentage-result.txt";
+      anchor.download = "ezlivo-percentage-result.txt";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
